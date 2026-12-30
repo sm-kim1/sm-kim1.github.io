@@ -31,7 +31,7 @@ bundle install
 bundle exec jekyll build
 ```
 
-의존성은 프로젝트의 `vendor/bundle`에 설치한다. `.bundle/config`는 로컬에서 재생성하며 커밋하지 않는다. `Gemfile.lock`의 기존 버전과 Linux 플랫폼을 유지한다. 다른 Windows 아키텍처를 쓸 때는 `ruby -e 'puts Gem::Platform.local'`로 실제 플랫폼을 확인하고 `bundle lock --add-platform <플랫폼>`으로 추가한다.
+의존성은 프로젝트의 `vendor/bundle`에 설치한다. `.bundle/config`는 로컬에서 재생성하며 커밋하지 않는다. 새 Orca 워크스페이스에서는 `orca.yaml`의 `scripts.setup`(`ruby scripts/setup.rb`)이 로컬 `vendor/bundle` 설정과 `bundle install`을 자동으로 수행한다. `Gemfile.lock`의 기존 버전과 Linux 플랫폼을 유지한다. 다른 Windows 아키텍처를 쓸 때는 `ruby -e 'puts Gem::Platform.local'`로 실제 플랫폼을 확인하고 `bundle lock --add-platform <플랫폼>`으로 추가한다.
 
 ## 로컬 미리보기
 
@@ -60,6 +60,6 @@ powershell -ExecutionPolicy Bypass -File scripts/make-pdf.ps1 /print/en/ portfol
 powershell -ExecutionPolicy Bypass -File scripts/make-pdf.ps1 -BaseUrl http://127.0.0.1:4001
 ```
 
-출력 파일의 상대 경로는 저장소 루트 기준이다. `-BrowserPath`로 브라우저 실행 파일을 지정할 수 있다. 스크립트는 매번 TEMP 아래에 별도 프로필과 새 PDF를 만들고 정상 생성을 확인한 뒤 출력 파일을 갱신한다. 실패하면 기존 PDF를 보존한다. 생성 후 A4 4페이지와 마지막 특허·주의 문구까지 확인한다. 기존 `make-pdf.sh`는 과거 WSL 환경용으로 남겨 둔다.
+출력 파일의 상대 경로는 저장소 루트 기준이다. `-BrowserPath`로 브라우저 실행 파일을 지정할 수 있다. 스크립트는 매번 TEMP 아래에 별도 프로필과 새 PDF를 만들고 정상 생성을 확인한 뒤 출력 파일을 갱신한다. 실패하면 기존 PDF를 보존한다. 생성 후 A4 4페이지와 마지막 특허·주의 문구까지 확인한다. Linux/macOS 환경용으로 `scripts/make-pdf.sh`를 별도로 유지한다.
 
-개인 문서, PDF와 백업은 커밋하지 않는다. `docs/`, `scripts/`, 에이전트 지침과 PDF는 Jekyll 산출물에서도 제외한다. Codex 작업 규칙은 `AGENTS.md`에 있다.
+개인 문서, PDF와 백업은 커밋하지 않는다. `docs/`, `scripts/`, `orca.yaml`, 에이전트 지침과 PDF는 Jekyll 산출물에서도 제외한다. Codex 작업 규칙은 `AGENTS.md`에 있다.

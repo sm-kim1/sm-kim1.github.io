@@ -1,0 +1,3 @@
+# Orca workspace configuration (Windows-native & cross-platform)
+scripts:
+  setup: ruby scripts/setup.rb

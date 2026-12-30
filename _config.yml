@@ -24,4 +24,5 @@ exclude:
   - HANDOFF.md
   - CLAUDE.md
   - AGENTS.md
+  - orca.yaml
   - "*.pdf"

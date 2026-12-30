@@ -1,5 +1,31 @@
 * text=auto eol=lf
+
+# Scripts and source/config files keep LF even when Windows core.autocrlf=true is active
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.rb text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.ts text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.scss text eol=lf
+*.css text eol=lf
+*.svg text eol=lf
+Gemfile text eol=lf
+Gemfile.lock text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+
+# Binary assets
 *.jpg binary
 *.jpeg binary
 *.png binary
+*.webp binary
+*.ico binary
 *.pdf binary
